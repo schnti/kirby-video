@@ -69,12 +69,11 @@ require('site/plugins/video/src/youtube');
 ## Development
 
 The stylesheet in `dist/` is built from `src/youtube.scss` with Dart Sass —
-no build pipeline beyond that:
+no `package.json`, no lockfile, `npx` fetches the compiler on demand:
 
 ```
-npm install
-npm run build      # writes dist/youtube.css and dist/youtube.min.css
-npm run watch      # rebuilds on change
+npx sass@1 --no-source-map src/youtube.scss dist/youtube.css
+npx sass@1 --no-source-map --style=compressed src/youtube.scss dist/youtube.min.css
 ```
 
 ## How to use it
